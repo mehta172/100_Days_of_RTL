@@ -10,15 +10,15 @@ cModel Technology
 dC:/Users/chipi/OneDrive/Desktop/Projects/100_Days_of_RTL/UART
 vuart_tx
 Z0 DXx6 sv_std 3 std 0 22 AD7iAPLo6nTIKk<N0eo=D3
-Z1 !s110 1797328368
+Z1 !s110 1797420660
 !i10b 1
 !s100 h;i0neZ`?MS5URS;XK=VF3
 IE;_e<6g5?8@aCUJ?U;8]T0
 Z2 VDg1SIo80bB@j0V0VzS_@n1
 !s105 uart_tx_sv_unit
 S1
-Z3 dC:/users/chipi/OneDrive/Desktop/Projects/100_Days_of_RTL/UART_TX
-w1797328209
+Z3 dC:/Users/chipi/OneDrive/Desktop/Projects/100_Days_of_RTL/UART_TX
+w1797420601
 8uart_tx.sv
 Fuart_tx.sv
 L0 1
@@ -26,7 +26,7 @@ Z4 OV;L;10.5b;63
 r1
 !s85 0
 31
-Z5 !s108 1797328368.000000
+Z5 !s108 1797420660.000000
 Z6 !s107 uart_tx_tb.sv|uart_tx.sv|
 Z7 !s90 -reportprogress|300|uart_tx.sv|uart_tx_tb.sv|
 !i113 1
