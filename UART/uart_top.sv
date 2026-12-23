@@ -41,18 +41,20 @@ module uart_top(
    wire w_tx_clk;
    wire w_rx_clk;
 
-   uart_tx DUT_Tx(.i_tx_clk(w_tx_clk),
+   uart_tx DUT_Tx(.i_tx_clk(i_clk),
                .i_tx_rst(i_top_rst),
                .i_start_bit(i_top_start_bit),
+               .i_tick_baud(w_tx_clk),
                .i_data_in(i_top_tx_data),
                .o_tx_data_out(w_top_tx_data),
                .o_tx_data_done(o_top_tx_data_done),
                .o_tx_busy(o_top_tx_busy)
             );
     
-    uart_rx DUT_Rx(.i_rx_clk(w_rx_clk),
+    uart_rx DUT_Rx(.i_rx_clk(i_clk),
                 .i_rx_rst(i_top_rst),
                 .i_tx_rx_data(w_top_tx_data),
+                .i_tick_baud(w_rx_clk),
                 .o_rx_data(o_data),
                 .o_rx_data_valid(o_data_valid),
                 .o_rx_data_error(o_data_error),

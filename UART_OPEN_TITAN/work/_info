@@ -1,0 +1,102 @@
+m255
+K4
+z2
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dC:/Users/chipi/OneDrive/Desktop/Projects/100_Days_of_RTL/UART_OPEN_TITAN
+vuart_rx
+Z1 DXx6 sv_std 3 std 0 22 AD7iAPLo6nTIKk<N0eo=D3
+Z2 !s110 1798009772
+!i10b 1
+!s100 9Jfcon@HIa:RRg?>NFHRW1
+IKLeMnf:[E6j_@AzOD6E0o3
+Z3 VDg1SIo80bB@j0V0VzS_@n1
+Z4 !s105 uart_top_sv_unit
+S1
+R0
+w1798009609
+8uart_rx.sv
+Fuart_rx.sv
+L0 8
+Z5 OV;L;10.5b;63
+r1
+!s85 0
+31
+Z6 !s108 1798009772.000000
+Z7 !s107 uart_rx.sv|uart_tx.sv|uart_top_tb.sv|uart_top.sv|
+Z8 !s90 -reportprogress|300|uart_top.sv|uart_top_tb.sv|
+!i113 1
+Z9 tCvgOpt 0
+vuart_top
+R1
+R2
+!i10b 1
+!s100 J[=XV<8VO`EU;:Wo]ZcgW2
+IO_9kO[O[fXF[MPJlT7NFE2
+R3
+R4
+S1
+R0
+w1798008909
+8uart_top.sv
+Fuart_top.sv
+L0 4
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 1
+R9
+vuart_top_tb
+R1
+R2
+!i10b 1
+!s100 :GLBXBh6:PEUibca1ijHR1
+Ik1`FDMZMoMRO;n]aNkEG^3
+R3
+!s105 uart_top_tb_sv_unit
+S1
+R0
+w1798008726
+8uart_top_tb.sv
+Fuart_top_tb.sv
+L0 3
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 1
+R9
+vuart_tx
+R1
+R2
+!i10b 1
+!s100 maNdgFWD7kUeZNC0n30`O1
+Ig[OCR<WiMT_Zh[c<eQ^fQ2
+R3
+R4
+S1
+R0
+w1798009589
+8uart_tx.sv
+Fuart_tx.sv
+L0 8
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 1
+R9

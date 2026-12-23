@@ -117,9 +117,11 @@
 
 // endmodule
 
+
 module uart_rx (
     input  logic       i_rx_clk,
-    input  logic       i_rx_rst,       // Active-low asynchronous reset
+    input  logic       i_rx_rst,
+    input  logic       i_tick_baud,
     input  logic       i_tx_rx_data,
     output logic [7:0] o_rx_data,
     output logic       o_rx_data_valid,
@@ -127,7 +129,6 @@ module uart_rx (
     output logic       o_rx_busy
 );
 
-    // FSM states (dropped redundant S_RESET state)
     typedef enum logic [1:0] {
         S_IDLE   = 2'b00,
         S_DATA   = 2'b01,
@@ -141,7 +142,7 @@ module uart_rx (
     logic [2:0] bit_index;
     logic       parity_bit;
 
-    // 1. State Register (Sequential)
+    // 1. State Register
     always_ff @(posedge i_rx_clk or negedge i_rx_rst) begin
         if (!i_rx_rst)
             present_state <= S_IDLE;
@@ -149,36 +150,40 @@ module uart_rx (
             present_state <= next_state;
     end
 
-    // 2. Next-State Logic (Combinational)
+    // 2. Next-State Logic
     always_comb begin
         next_state = present_state;
 
         case (present_state)
+
             S_IDLE: begin
                 if (i_tx_rx_data == 1'b0)
                     next_state = S_DATA;
             end
 
             S_DATA: begin
-                if (bit_index == 3'd7)
+                if (i_tick_baud && bit_index == 3'd7)
                     next_state = S_PARITY;
             end
 
             S_PARITY: begin
-                next_state = S_STOP;
+                if (i_tick_baud)
+                    next_state = S_STOP;
             end
 
             S_STOP: begin
-                next_state = S_IDLE;
+                if (i_tick_baud)
+                    next_state = S_IDLE;
             end
 
             default: begin
                 next_state = S_IDLE;
             end
+
         endcase
     end
 
-    // 3. Registered Output & Datapath Logic (Sequential)
+    // 3. Datapath and Output Logic
     always_ff @(posedge i_rx_clk or negedge i_rx_rst) begin
         if (!i_rx_rst) begin
             temp_data       <= 8'b0;
@@ -188,54 +193,68 @@ module uart_rx (
             o_rx_data_valid <= 1'b0;
             o_rx_data_error <= 1'b0;
             o_rx_busy       <= 1'b0;
-        end else begin
-            // Default single-cycle pulse behavior
+        end
+        else begin
+
             o_rx_data_valid <= 1'b0;
 
             case (present_state)
+
                 S_IDLE: begin
                     bit_index <= 3'b0;
-                    temp_data <= 8'b0;
 
                     if (i_tx_rx_data == 1'b0) begin
+                        temp_data       <= 8'b0;
                         o_rx_busy       <= 1'b1;
-                        o_rx_data_error <= 1'b0; // Clear previous error on new start bit
-                    end else begin
-                        o_rx_busy       <= 1'b0;
+                        o_rx_data_error <= 1'b0;
+                    end
+                    else begin
+                        o_rx_busy <= 1'b0;
                     end
                 end
 
                 S_DATA: begin
-                    temp_data[bit_index] <= i_tx_rx_data;
+                    if (i_tick_baud) begin
 
-                    if (bit_index == 3'd7)
-                        bit_index <= 3'd0;
-                    else
-                        bit_index <= bit_index + 1'b1;
+                        temp_data[bit_index] <= i_tx_rx_data;
+
+                        if (bit_index == 3'd7)
+                            bit_index <= 3'b0;
+                        else
+                            bit_index <= bit_index + 1'b1;
+
+                    end
                 end
 
                 S_PARITY: begin
-                    parity_bit <= i_tx_rx_data;
+                    if (i_tick_baud)
+                        parity_bit <= i_tx_rx_data;
                 end
 
                 S_STOP: begin
-                    o_rx_busy <= 1'b0;
+                    if (i_tick_baud) begin
 
-                    if (i_tx_rx_data == 1'b1) begin
-                        o_rx_data       <= temp_data;
-                        o_rx_data_valid <= 1'b1;
-                        o_rx_data_error <= (parity_bit != ^temp_data); // Even parity check
-                    end else begin
-                        // Framing error (stop bit was 0)
-                        o_rx_data_error <= 1'b1;
+                        o_rx_busy <= 1'b0;
+
+                        if (i_tx_rx_data == 1'b1) begin
+                            o_rx_data       <= temp_data;
+                            o_rx_data_valid <= 1'b1;
+                            o_rx_data_error <= (parity_bit != ^temp_data);
+                        end
+                        else begin
+                            o_rx_data_error <= 1'b1;
+                        end
+
                     end
                 end
 
                 default: begin
                     o_rx_busy <= 1'b0;
                 end
+
             endcase
         end
     end
 
 endmodule
+

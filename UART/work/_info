@@ -10,15 +10,15 @@ cModel Technology
 Z0 dC:/Users/chipi/OneDrive/Desktop/Projects/100_Days_of_RTL/UART
 vbaud_rate
 Z1 DXx6 sv_std 3 std 0 22 AD7iAPLo6nTIKk<N0eo=D3
-Z2 !s110 1797924303
+Z2 !s110 1798008152
 !i10b 1
-!s100 3BliP^S85]Nl<ZbgC^=G@1
-IE2NIEM8jRWc8AEFM`?c_V2
+!s100 P6k4n]ncTQDIzGjdoTmF41
+IRl0?N>57nbP8K;651IanR0
 Z3 VDg1SIo80bB@j0V0VzS_@n1
 Z4 !s105 uart_top_sv_unit
 S1
 R0
-w1797923877
+w1798008143
 8baud_rate.v
 Fbaud_rate.v
 L0 2
@@ -26,7 +26,7 @@ Z5 OV;L;10.5b;63
 r1
 !s85 0
 31
-Z6 !s108 1797924303.000000
+Z6 !s108 1798008151.000000
 Z7 !s107 baud_rate.v|uart_rx.sv|uart_tx.sv|uart_top_tb.sv|uart_top.sv|
 Z8 !s90 -reportprogress|300|uart_top.sv|uart_top_tb.sv|
 !i113 1
@@ -58,16 +58,16 @@ vuart_rx
 R1
 R2
 !i10b 1
-!s100 K7^z_CEc`md09Z2D57Mcf1
-IOkgSEzl_WLXkO@8WQ;`lE3
+!s100 lDLfo`oDDAB=S;?T;aEFL3
+IPZg4?:Ng_5lV5`NANV2<a1
 R3
 R4
 S1
 R0
-w1797923437
+w1798006603
 8uart_rx.sv
 Fuart_rx.sv
-L0 120
+L0 121
 R5
 r1
 !s85 0
@@ -81,13 +81,13 @@ vuart_top
 R1
 R2
 !i10b 1
-!s100 NZTAXBacGYS819ozI8;]12
-I6;mW[:bFh9M]O62IDmDoC0
+!s100 HS:9>me<mnCSQl3W^fchS1
+IV_[mEEd?Hn1fja;hQCN060
 R3
 R4
 S1
 R0
-w1797923799
+w1798006792
 8uart_top.sv
 Fuart_top.sv
 L0 27
@@ -104,16 +104,16 @@ vuart_top_tb
 R1
 R2
 !i10b 1
-!s100 j75S]oi[o<Y;EZQ58[5l_0
-I;8O24CPjoZBh:jlR7ldoc0
+!s100 XhU1R0bUicmmQK5ohoV1^1
+IgMO9K87@P]g;?J@SGaLBT0
 R3
 !s105 uart_top_tb_sv_unit
 S1
 R0
-w1797924032
+w1798007215
 8uart_top_tb.sv
 Fuart_top_tb.sv
-L0 3
+L0 4
 R5
 r1
 !s85 0
@@ -127,16 +127,16 @@ vuart_tx
 R1
 R2
 !i10b 1
-!s100 h;i0neZ`?MS5URS;XK=VF3
-IE;_e<6g5?8@aCUJ?U;8]T0
+!s100 ]ZceGVI40>;^gG2]OzGj`3
+IFH3]?_LAiK>z[GH<[L@5^1
 R3
 R4
 S1
 R0
-w1797420601
+w1798006728
 8uart_tx.sv
 Fuart_tx.sv
-L0 1
+L0 2
 R5
 r1
 !s85 0
