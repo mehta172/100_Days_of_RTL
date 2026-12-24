@@ -2,6 +2,8 @@ module uart_tx(
     input wire i_tx_clk,
     input wire i_tx_rst,
     input wire i_start_bit,
+    //input wire i_tx_enable,
+    input wire i_baud_tick,
     input wire [7:0] i_data_in,
     output reg o_tx_data_out,
     output reg o_tx_data_done,
@@ -21,6 +23,8 @@ module uart_tx(
 
     reg [7:0] temp_data;
     reg [2:0] bit_indx;
+    reg [3:0] r_baud_div;
+    reg       r_baud_tick;
 
     wire [2:0] indx;
     assign indx = bit_indx;
@@ -49,14 +53,11 @@ module uart_tx(
                     o_tx_busy      <= 1'b1;
                     if (i_start_bit) begin
                         temp_data <= i_data_in;
-                        //bit_indx  <= 3'b0;
                     end
                 end
 
                 S2_DATA_STATE: begin
-                    //o_tx_data_out <= temp_data[bit_indx];
-                    //temp_data <= temp_data << 1;
-                    if (!(&bit_indx))
+                    if ((!(&bit_indx)) && r_baud_tick)
                         bit_indx <= bit_indx + 1'b1;
                 end
 
@@ -65,7 +66,6 @@ module uart_tx(
                 end
 
                 S4_STOP_STATE: begin
-                    //o_tx_data_out  <= 1'b1;
                     o_tx_data_done <= 1'b1;
                     o_tx_busy      <= 1'b0;
                 end
@@ -75,31 +75,66 @@ module uart_tx(
     end
 
     always @(*) begin
-        next_state = present_state;
+
+        next_state    = present_state;
+        o_tx_data_out = 1'b1;
+
         case (present_state)
 
-            S0_RESET_STATE:
-                next_state = S1_START_STATE;
+            S0_RESET_STATE: begin
+                o_tx_data_out = 1'b1;
 
-            S1_START_STATE:
                 if (i_start_bit)
-                    next_state = S2_DATA_STATE;
+                    next_state = S1_START_STATE;
+            end
 
-            S2_DATA_STATE:begin
-                o_tx_data_out <= temp_data[bit_indx];
-                if (&bit_indx)
+            S1_START_STATE: begin
+                o_tx_data_out = 1'b0;
+
+                if (r_baud_tick)
+                    next_state = S2_DATA_STATE;
+            end
+
+            S2_DATA_STATE: begin
+                o_tx_data_out = temp_data[bit_indx];
+
+                if ((bit_indx == 3'd7) && r_baud_tick)
                     next_state = S3_PARITY_STATE;
             end
-            S3_PARITY_STATE:begin
-                o_tx_data_out <= ^temp_data;
-                next_state = S4_STOP_STATE;
+
+            S3_PARITY_STATE: begin
+                o_tx_data_out = ^temp_data;
+
+                if (r_baud_tick)
+                    next_state = S4_STOP_STATE;
             end
-            S4_STOP_STATE:begin
-                o_tx_data_out  <= 1'b1;
-                next_state = S0_RESET_STATE;
+
+            S4_STOP_STATE: begin
+                o_tx_data_out = 1'b1;
+
+                if (r_baud_tick)
+                    next_state = S0_RESET_STATE;
+            end
+
+            default: begin
+                next_state    = S0_RESET_STATE;
+                o_tx_data_out = 1'b1;
             end
 
         endcase
+    end
+
+    always @(posedge i_tx_clk or negedge i_tx_rst) begin
+        if (!i_tx_rst) begin
+            r_baud_div  <= 4'h0;
+            r_baud_tick <= 1'b0;
+        end 
+        else if (i_baud_tick) begin
+            {r_baud_tick, r_baud_div} <= {1'b0,r_baud_div} + 5'h1;
+        end 
+        else begin
+            r_baud_tick <= 1'b0;
+        end
     end
 
     always @(posedge i_tx_clk or negedge i_tx_rst) begin
