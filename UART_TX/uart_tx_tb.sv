@@ -57,11 +57,11 @@ module uart_tx_tb;
         i_data_in   = 8'h00;
 
         // Apply Reset
-        repeat(5) @(negedge i_tx_clk);
+        repeat(5) @(posedge i_tx_clk);
         i_tx_rst = 1'b1;
 
         // Wait for reset release
-        repeat(5) @(negedge i_tx_clk);
+        repeat(5) @(posedge i_tx_clk);
 
         // First Transmission: A5
         $display("\n--------------------------------");
@@ -72,9 +72,9 @@ module uart_tx_tb;
         i_start_bit = 1'b1;
 
         // Wait until transmitter becomes busy
-        wait(o_tx_busy == 1'b1);
+        //wait(o_tx_busy == 1'b1);
 
-        @(negedge i_tx_clk);
+        @(posedge i_tx_clk);
         i_start_bit = 1'b0;
 
         // Wait until transmission completes
@@ -82,7 +82,7 @@ module uart_tx_tb;
 
         $display("First Transmission Completed");
 
-        repeat(5) @(negedge i_tx_clk);
+        repeat(175) @(posedge i_tx_clk);
 
         // Second Transmission: 3C
         $display("\n--------------------------------");
@@ -94,16 +94,17 @@ module uart_tx_tb;
 
         wait(o_tx_busy == 1'b1);
 
-        @(negedge i_tx_clk);
+        @(posedge i_tx_clk);
         i_start_bit = 1'b0;
 
         wait(o_tx_data_done == 1'b1);
 
         $display("Second Transmission Completed");
 
-        repeat(10) @(negedge i_tx_clk);
+        repeat(180) @(posedge i_tx_clk);
 
         $display("\nSimulation Completed");
+
         $finish;
     end
 

@@ -51,9 +51,9 @@ module uart_tx(
                     o_tx_data_out  <= 1'b0;
                     o_tx_data_done <= 1'b0;
                     o_tx_busy      <= 1'b1;
-                    if (i_start_bit) begin
-                        temp_data <= i_data_in;
-                    end
+                    // if (i_start_bit) begin
+                    //     temp_data <= i_data_in;
+                    // end
                 end
 
                 S2_DATA_STATE: begin
@@ -83,8 +83,10 @@ module uart_tx(
 
             S0_RESET_STATE: begin
                 o_tx_data_out = 1'b1;
-
-                if (i_start_bit)
+                if (i_start_bit) begin
+                        temp_data <= i_data_in;
+                    end
+                if (r_baud_tick)
                     next_state = S1_START_STATE;
             end
 
